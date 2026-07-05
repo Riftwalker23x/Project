@@ -1,4 +1,3 @@
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -6,54 +5,58 @@
 canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .shell{position:relative;z-index:10}
 .hdr{text-align:center;padding:16px 16px 10px;border-bottom:2px solid rgba(0,120,60,0.18);background:rgba(255,255,255,0.72)}
-.hdr-logo{font-family:'VT323',monospace;font-size:34px;letter-spacing:8px;color:#0a7a3a;line-height:1}
+.hdr-brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.hdr-brand svg{flex-shrink:0;display:block}
+.hdr-logo{font-family:'VT323',monospace;font-size:34px;letter-spacing:8px;color:#0a7a3a;line-height:1;word-break:keep-all}
+.hdr-org{font-family:'VT323',monospace;font-size:14px;letter-spacing:4px;color:#2d8a50;line-height:1}
 .hdr-sub{font-size:10px;letter-spacing:5px;color:#2d8a50;margin-top:2px}
-.live-bar{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px;font-size:12px;letter-spacing:2px;color:#0a7a3a;font-family:'Share Tech Mono',monospace}
+.live-bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px;font-size:11px;letter-spacing:2px;color:#0a7a3a;font-family:'Share Tech Mono',monospace;flex-wrap:wrap}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#0a7a3a;display:inline-block;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
 .blink{animation:bl 1s step-end infinite}
 @keyframes bl{50%{opacity:0}}
 
 .nav{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 18px 0}
-.nav-card{border:2px solid rgba(0,120,60,0.2);padding:16px;cursor:pointer;transition:all .25s;background:rgba(255,255,255,0.78);position:relative;overflow:hidden;border-radius:10px}
+.nav-card{border:2px solid rgba(0,120,60,0.2);padding:16px;border-radius:10px;transition:all .25s;background:rgba(255,255,255,0.78);position:relative;overflow:hidden;font-family:inherit;font-size:inherit;text-align:inherit;width:100%;cursor:pointer;display:block;text-decoration:none;color:inherit}
+.nav-card:focus-visible{outline:3px solid #0a7a3a;outline-offset:2px}
 .nav-card.active{border-color:#0a7a3a;background:#fff;box-shadow:0 4px 18px rgba(10,122,58,0.13)}
-.nav-card:hover:not(.active){border-color:rgba(0,120,60,0.5);background:rgba(255,255,255,0.92)}
+.nav-card:hover:not(.active){border-color:#0a7a3a;background:rgba(255,255,255,0.92)}
 .nav-indicator{position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 8px 8px;background:transparent;transition:background .25s}
 .nav-card.active .nav-indicator{background:#0a7a3a}
 .nav-badge{font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:3px;border:1px solid rgba(0,120,60,0.25);color:#2d8a50;display:inline-block;margin-bottom:7px;background:rgba(0,120,60,0.05)}
 .nav-card.active .nav-badge{color:#0a7a3a;border-color:#0a7a3a;background:rgba(10,122,58,0.09)}
-.nav-icon{font-family:'VT323',monospace;font-size:30px;color:#b0d4b8;line-height:1;margin-bottom:3px}
+.nav-icon{font-family:'VT323',monospace;font-size:30px;color:#5a9a6a;line-height:1;margin-bottom:3px}
 .nav-card.active .nav-icon{color:#0a7a3a}
-.nav-title{font-family:'VT323',monospace;font-size:21px;letter-spacing:3px;color:#4a8a60}
+.nav-title{font-family:'VT323',monospace;font-size:21px;letter-spacing:3px;color:#4a8a60;word-break:keep-all}
 .nav-card.active .nav-title{color:#0a7a3a}
-.nav-desc{font-size:9px;letter-spacing:1px;color:#7aaa88;margin-top:3px}
+.nav-desc{font-size:9px;letter-spacing:1px;color:#3d7a55;margin-top:3px;word-break:keep-all}
 .nav-card.active .nav-desc{color:#2d8a50}
 
 .content{margin:0 18px 20px;border:2px solid rgba(0,120,60,0.15);border-top:none;border-radius:0 0 10px 10px;background:rgba(255,255,255,0.82);padding:20px;min-height:480px}
 .panel{display:none}.panel.on{display:block}
 
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.flabel{font-size:9px;letter-spacing:3px;color:#2d8a50;display:block;margin-bottom:5px}
-.rsel{width:100%;background:#f8fff8;border:1.5px solid rgba(0,120,60,0.3);color:#1a4a2e;font-family:'Share Tech Mono',monospace;font-size:12px;padding:9px 10px;border-radius:6px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 5 5-5' fill='none' stroke='%230a7a3a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
-.rsel:focus{border-color:#0a7a3a}
+.flabel{font-size:9px;letter-spacing:3px;color:#2d8a50;display:block;margin-bottom:5px;font-weight:600}
+.rsel{width:100%;background:#f8fff8;border:1.5px solid rgba(0,120,60,0.3);color:#1a4a2e;font-family:'Share Tech Mono',monospace;font-size:12px;padding:9px 10px;border-radius:6px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 5 5-5' fill='none' stroke='%230a7a3a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;min-width:0}
+.rsel:focus{border-color:#0a7a3a;box-shadow:0 0 0 2px rgba(10,122,58,0.15)}
 .rsel:disabled{opacity:.45;cursor:not-allowed}
 .go{font-family:'VT323',monospace;font-size:20px;letter-spacing:3px;padding:10px 32px;background:#0a7a3a;border:none;color:#fff;cursor:pointer;border-radius:6px;margin-bottom:18px;transition:all .2s;display:block}
 .go:hover{background:#0d9a4a}.go:active{transform:scale(.97)}
 
 .tt-shell{max-width:900px;margin:0 auto}
 .tt-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 18px;margin-bottom:14px;border:1.5px solid rgba(0,120,60,0.18);border-radius:12px;background:linear-gradient(180deg,rgba(248,255,248,.96),rgba(232,245,236,.88))}
-.tt-kicker{font-size:9px;letter-spacing:4px;color:#7aaa88;margin-bottom:6px}
+.tt-kicker{font-size:9px;letter-spacing:4px;color:#3d7a55;margin-bottom:6px}
 .tt-title{font-family:'VT323',monospace;font-size:38px;letter-spacing:4px;color:#0a7a3a;line-height:1}
 .tt-copy{font-size:12px;line-height:1.6;color:#2d8a50;max-width:54ch;margin-top:8px}
-.tt-live-badge{font-family:'VT323',monospace;font-size:16px;letter-spacing:3px;padding:8px 12px;border-radius:999px;border:1px solid rgba(0,120,60,0.2);background:#fff;color:#0a7a3a;white-space:nowrap}
+.tt-live-badge{font-family:'VT323',monospace;font-size:16px;letter-spacing:3px;padding:8px 12px;border-radius:999px;border:1px solid rgba(0,120,60,0.2);background:#fff;color:#0a7a3a;white-space:nowrap;flex-shrink:0}
 .tt-form{padding:16px 18px;border:1.5px solid rgba(0,120,60,0.16);border-radius:12px;background:#fff;margin-bottom:14px}
-.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tt-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .tt-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
-.tt-hint{font-size:9px;letter-spacing:2px;color:#7aaa88}
+.tt-hint{font-size:9px;letter-spacing:2px;color:#3d7a55}
 .tt-out{padding:16px 18px;border:1.5px solid rgba(0,120,60,0.16);border-radius:12px;background:#fff}
 .tt-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tt-summary-pill{font-family:'VT323',monospace;font-size:18px;letter-spacing:2px;color:#0a7a3a}
-.tt-summary-meta{font-size:10px;letter-spacing:1px;color:#7aaa88}
+.tt-summary-meta{font-size:10px;letter-spacing:1px;color:#3d7a55}
 .tt-result-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .tt-result-table th{background:#e8f5ec;color:#0a7a3a;font-size:10px;letter-spacing:2px;padding:10px 12px;text-align:left;border:1px solid rgba(0,120,60,0.18)}
 .tt-result-table td{padding:10px 12px;border:1px solid rgba(0,120,60,0.1);font-size:12px;color:#1a4a2e;vertical-align:top}
@@ -62,7 +65,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .tt-course{font-size:12px}
 .tt-room{font-family:'VT323',monospace;font-size:18px;letter-spacing:1px;color:#0a7a3a}
 .tt-time{font-size:10px;letter-spacing:1px;color:#2d8a50}
-.tt-empty-card{text-align:center;padding:34px 16px;color:#7aaa88;font-size:12px;letter-spacing:2px}
+.tt-empty-card{text-align:center;padding:34px 16px;color:#3d7a55;font-size:12px;letter-spacing:2px}
 .tt-empty-card .empty{padding:0}
 
 .tbl{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -70,12 +73,12 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .tbl td{padding:10px 12px;border:1px solid rgba(0,120,60,0.12);font-size:12px;color:#1a4a2e}
 .tbl tr:hover td{background:#f0fff4;color:#0a7a3a}
 .tbl tr:nth-child(even) td{background:#f8fff8}
-.empty{text-align:center;padding:30px;color:#7aaa88;font-size:12px;letter-spacing:2px}
+.empty{text-align:center;padding:30px;color:#3d7a55;font-size:12px;letter-spacing:2px}
 
 .step-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .step-box{background:#fff;border:1.5px solid rgba(0,120,60,0.2);border-radius:8px;padding:14px 14px 12px;flex:1;min-width:120px;transition:border-color .2s}
 .step-box.active-step{border-color:#0a7a3a;box-shadow:0 2px 12px rgba(10,122,58,0.1)}
-.step-num{font-family:'VT323',monospace;font-size:11px;letter-spacing:2px;color:#7aaa88;margin-bottom:4px}
+.step-num{font-family:'VT323',monospace;font-size:11px;letter-spacing:2px;color:#3d7a55;margin-bottom:4px}
 .step-box.active-step .step-num{color:#0a7a3a}
 
 .time-banner{display:flex;align-items:center;justify-content:space-between;background:#e8f5ec;border:1.5px solid rgba(0,120,60,0.25);border-radius:8px;padding:12px 16px;margin-bottom:16px;flex-wrap:wrap;gap:8px}
@@ -119,8 +122,8 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .slot-status-free{font-size:8px;letter-spacing:1px;color:#fff;background:rgba(255,255,255,0.2);padding:2px 6px;border-radius:3px;border:1px solid rgba(255,255,255,0.35);white-space:nowrap}
 .slot-status-busy{font-size:8px;letter-spacing:.3px;color:#fff;background:rgba(0,0,0,0.18);padding:2px 6px;border-radius:3px;border:1px solid rgba(255,255,255,0.2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px;display:block}
 .now-badge{font-size:7px;letter-spacing:1px;color:#fff;background:rgba(255,255,255,0.25);padding:1px 5px;border-radius:3px;flex-shrink:0;margin-left:auto;border:1px solid rgba(255,255,255,0.4)}
-.no-rooms{text-align:center;padding:40px 20px;color:#7aaa88}
-.no-rooms-icon{font-family:'VT323',monospace;font-size:48px;color:#b0d4b8;display:block;margin-bottom:8px}
+.no-rooms{text-align:center;padding:40px 20px;color:#3d7a55}
+.no-rooms-icon{font-family:'VT323',monospace;font-size:48px;color:#5a9a6a;display:block;margin-bottom:8px}
 .no-rooms-txt{font-size:12px;letter-spacing:2px}
 
 /* ── Coming Events ── */
@@ -206,7 +209,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .ev-card-body{padding:10px 14px 12px}
 .ev-card-venue{font-size:10px;letter-spacing:1px;color:#2d8a50;margin-bottom:4px}
 .ev-card-price{font-family:'VT323',monospace;font-size:18px;color:#0a7a3a;letter-spacing:2px}
-.ev-card-cta{font-size:9px;letter-spacing:2px;color:#7aaa88;margin-top:6px}
+.ev-card-cta{font-size:9px;letter-spacing:2px;color:#3d7a55;margin-top:6px}
 .ev-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
 .ev-modal{background:#fff;border:2px solid #0a7a3a;border-radius:14px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;font-family:'Share Tech Mono',monospace;color:#1a4a2e;position:relative}
 .ev-modal-head{background:#0a7a3a;padding:18px 20px 14px;border-radius:11px 11px 0 0}
@@ -216,7 +219,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .ev-modal-body{padding:18px 20px}
 .ev-info-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .ev-info-box{flex:1;min-width:110px;background:#f0fff4;border:1px solid rgba(0,120,60,0.2);border-radius:7px;padding:10px 12px}
-.ev-info-label{font-size:8px;letter-spacing:3px;color:#7aaa88;margin-bottom:4px}
+.ev-info-label{font-size:8px;letter-spacing:3px;color:#3d7a55;margin-bottom:4px}
 .ev-info-val{font-family:'VT323',monospace;font-size:20px;color:#0a7a3a;letter-spacing:1px}
 .ev-highlights-title{font-size:9px;letter-spacing:3px;color:#2d8a50;margin-bottom:8px}
 .ev-highlight-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:11px;letter-spacing:.5px;color:#1a4a2e;line-height:1.4}
@@ -226,7 +229,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .ev-close-btn{position:absolute;top:12px;right:14px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;font-family:'VT323',monospace;font-size:18px;padding:2px 10px;border-radius:4px;cursor:pointer;letter-spacing:1px}
 .ev-buy-confirm{display:none;text-align:center;padding:18px 0 4px}
 .ev-buy-confirm .ev-confirm-icon{font-family:'VT323',monospace;font-size:48px;color:#0a7a3a;display:block}
-.no-events{text-align:center;padding:40px 20px;color:#7aaa88;font-size:12px;letter-spacing:2px}
+.no-events{text-align:center;padding:40px 20px;color:#3d7a55;font-size:12px;letter-spacing:2px}
 
 /* ── Exam Schedule ── */
 .exam-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
@@ -262,13 +265,13 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .exam-countdown.soon{background:#fff3cd;color:#856404;border:1px solid #ffc107}
 .exam-countdown.upcoming{background:#e8f5ec;color:#0a7a3a;border:1px solid rgba(0,120,60,0.25)}
 .exam-countdown.past{background:#f5f5f5;color:#999;border:1px solid #ddd}
-.exam-no-data{text-align:center;padding:40px 20px;color:#7aaa88;font-size:12px;letter-spacing:2px}
+.exam-no-data{text-align:center;padding:40px 20px;color:#3d7a55;font-size:12px;letter-spacing:2px}
 
 /* ── To-Do List ── */
 .todo-input-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .todo-text-input{flex:1;min-width:140px;background:#f8fff8;border:1.5px solid rgba(0,120,60,0.3);color:#1a4a2e;font-family:'Share Tech Mono',monospace;font-size:12px;padding:9px 12px;border-radius:6px;outline:none}
 .todo-text-input:focus{border-color:#0a7a3a}
-.todo-text-input::placeholder{color:#a0c8a8;letter-spacing:1px}
+.todo-text-input::placeholder{color:#4a8a60;letter-spacing:1px}
 .todo-priority-sel{background:#f8fff8;border:1.5px solid rgba(0,120,60,0.3);color:#1a4a2e;font-family:'Share Tech Mono',monospace;font-size:11px;padding:9px 10px;border-radius:6px;outline:none;cursor:pointer;min-width:100px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 5 5-5' fill='none' stroke='%230a7a3a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:28px}
 .todo-add-btn{font-family:'VT323',monospace;font-size:18px;letter-spacing:2px;padding:9px 20px;background:#0a7a3a;border:none;color:#fff;cursor:pointer;border-radius:6px;transition:all .2s;white-space:nowrap}
 .todo-add-btn:hover{background:#0d9a4a}
@@ -276,12 +279,12 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .todo-filter-btn{font-family:'VT323',monospace;font-size:14px;letter-spacing:1px;padding:5px 14px;border:1.5px solid rgba(0,120,60,0.25);background:#fff;color:#4a8a60;border-radius:5px;cursor:pointer;transition:all .15s}
 .todo-filter-btn:hover{border-color:#0a7a3a;color:#0a7a3a}
 .todo-filter-btn.active{background:#0a7a3a;border-color:#0a7a3a;color:#fff}
-.todo-stats{font-size:9px;letter-spacing:2px;color:#7aaa88;margin-left:auto}
+.todo-stats{font-size:9px;letter-spacing:2px;color:#3d7a55;margin-left:auto}
 .todo-list{display:flex;flex-direction:column;gap:7px}
 .todo-item{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid rgba(0,120,60,0.18);border-radius:8px;padding:11px 13px;transition:all .2s;position:relative}
 .todo-item:hover{border-color:rgba(0,120,60,0.4);box-shadow:0 2px 10px rgba(10,122,58,0.08)}
 .todo-item.done{opacity:.55;background:#f8fff8}
-.todo-item.done .todo-item-text{text-decoration:line-through;color:#7aaa88}
+.todo-item.done .todo-item-text{text-decoration:line-through;color:#3d7a55}
 .todo-check{width:18px;height:18px;border:2px solid rgba(0,120,60,0.35);border-radius:4px;cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;background:#fff}
 .todo-check.checked{background:#0a7a3a;border-color:#0a7a3a}
 .todo-check.checked::after{content:'✓';color:#fff;font-size:11px;line-height:1}
@@ -292,12 +295,12 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .todo-priority-tag.high{background:#fde8e8;color:#8a1a1a;border:1px solid rgba(138,26,26,0.2)}
 .todo-priority-tag.medium{background:#fff3cd;color:#856404;border:1px solid rgba(133,100,4,0.2)}
 .todo-priority-tag.low{background:#e8f5ec;color:#0a7a3a;border:1px solid rgba(0,120,60,0.2)}
-.todo-item-date{font-size:8px;letter-spacing:1px;color:#a0c8a8}
-.todo-del-btn{font-family:'VT323',monospace;font-size:16px;color:#c0c0c0;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;margin-top:0;transition:color .15s;background:none;border:none}
+.todo-item-date{font-size:8px;letter-spacing:1px;color:#4a8a60}
+.todo-del-btn{font-family:'VT323',monospace;font-size:16px;color:#707070;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;margin-top:0;transition:color .15s;background:none;border:none}
 .todo-del-btn:hover{color:#8a1a1a}
-.todo-empty{text-align:center;padding:36px 20px;color:#b0d4b8}
-.todo-empty-icon{font-family:'VT323',monospace;font-size:52px;color:#b0d4b8;display:block;margin-bottom:6px}
-.todo-empty-txt{font-size:11px;letter-spacing:2px;color:#a0c8a8}
+.todo-empty{text-align:center;padding:36px 20px;color:#5a9a6a}
+.todo-empty-icon{font-family:'VT323',monospace;font-size:52px;color:#5a9a6a;display:block;margin-bottom:6px}
+.todo-empty-txt{font-size:11px;letter-spacing:2px;color:#4a8a60}
 .todo-clear-done{font-family:'VT323',monospace;font-size:13px;letter-spacing:1px;padding:4px 12px;border:1.5px solid rgba(138,26,26,0.3);background:#fff;color:#8a1a1a;border-radius:5px;cursor:pointer;transition:all .15s;margin-left:auto}
 .todo-clear-done:hover{background:#fde8e8}
 
@@ -309,7 +312,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 @media(min-width:600px){.fv-grid{grid-template-columns:1fr 1fr 1fr}}
 .fv-search-input{width:100%;background:#fff;border:1.5px solid rgba(0,120,60,0.3);color:#1a4a2e;font-family:'Share Tech Mono',monospace;font-size:12px;padding:9px 12px;border-radius:6px;outline:none}
 .fv-search-input:focus{border-color:#0a7a3a}
-.fv-search-input::placeholder{color:#a0c8a8;letter-spacing:1px}
+.fv-search-input::placeholder{color:#4a8a60;letter-spacing:1px}
 
 .fv-contact-card{background:#fff;border:2px solid #0a7a3a;border-radius:10px;padding:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(10,122,58,0.06);position:relative}
 .fv-contact-card::before{content:'';position:absolute;top:2px;left:2px;right:2px;bottom:2px;border:1px dashed rgba(10,122,58,0.25);border-radius:8px;pointer-events:none}
@@ -330,7 +333,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 
 .fv-results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid rgba(0,120,60,0.1);padding-bottom:6px}
 .fv-results-label{font-size:9px;letter-spacing:2px;color:#2d8a50}
-.fv-results-count{font-size:9px;letter-spacing:2px;color:#7aaa88}
+.fv-results-count{font-size:9px;letter-spacing:2px;color:#3d7a55}
 
 .fv-teacher-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:550px){.fv-teacher-grid{grid-template-columns:1fr 1fr}}
@@ -343,9 +346,9 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .fv-teacher-room{font-family:'Share Tech Mono',monospace;font-size:15px;color:#1a4a2e;margin-top:2px}
 .fv-teacher-tag{font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:0.5px;color:#142818;font-weight:600;line-height:1.35;margin-top:6px;align-self:flex-start}
 
-.fv-empty{text-align:center;padding:36px 20px;color:#b0d4b8;grid-column: 1 / -1}
-.fv-empty-icon{font-family:'VT323',monospace;font-size:52px;color:#b0d4b8;display:block;margin-bottom:6px}
-.fv-empty-txt{font-size:11px;letter-spacing:2px;color:#a0c8a8}
+.fv-empty{text-align:center;padding:36px 20px;color:#5a9a6a;grid-column: 1 / -1}
+.fv-empty-icon{font-family:'VT323',monospace;font-size:52px;color:#5a9a6a;display:block;margin-bottom:6px}
+.fv-empty-txt{font-size:11px;letter-spacing:2px;color:#4a8a60}
 
 .corner{position:absolute;width:12px;height:12px;border-color:rgba(0,120,60,0.2);border-style:solid;z-index:6}
 .c-tl{top:8px;left:8px;border-width:2px 0 0 2px;border-radius:2px 0 0 0}
@@ -354,6 +357,76 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .c-br{bottom:8px;right:8px;border-width:0 2px 2px 0;border-radius:0 0 2px 0}
 .divider{width:2px;background:rgba(0,120,60,0.12);border-radius:2px;align-self:stretch;display:none}
 @media(min-width:420px){.divider{display:block}}
+
+/* ── Mobile responsive ── */
+@media(max-width:700px){
+  .nav{grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 10px 0}
+  .nav-card{padding:10px 8px}
+  .nav-badge{font-size:7px;letter-spacing:.5px;padding:1px 5px;margin-bottom:4px}
+  .nav-icon{font-size:20px;margin-bottom:2px}
+  .nav-title{font-size:13px;letter-spacing:1px}
+  .nav-desc{font-size:7px;letter-spacing:.5px;margin-top:2px}
+  .nav-indicator{height:2px}
+
+  .content{margin:0 8px 12px;padding:12px;min-height:300px}
+  .hdr{padding:10px 8px 8px}
+  .hdr-logo{font-size:22px;letter-spacing:4px}
+  .hdr-org{font-size:11px;letter-spacing:2px}
+  .hdr-sub{font-size:8px;letter-spacing:3px}
+  .live-bar{gap:6px;font-size:9px;letter-spacing:1px}
+  .live-bar span[style*="opacity"]{margin:0 2px}
+
+  .tt-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .tt-hero{flex-direction:column;gap:10px;padding:12px 14px}
+  .tt-title{font-size:24px;letter-spacing:3px}
+  .tt-live-badge{font-size:12px;letter-spacing:2px;padding:5px 10px;align-self:flex-start}
+  .tt-form{padding:12px}
+  .tt-actions{flex-direction:column;align-items:stretch}
+  .go{text-align:center;padding:12px 20px}
+
+  .step-row{flex-direction:column;gap:8px}
+  .step-box{min-width:0;width:100%}
+  .divider{display:none !important}
+
+  .rooms-grid{grid-template-columns:1fr}
+  .events-grid{grid-template-columns:1fr}
+  .exam-filters{grid-template-columns:1fr 1fr}
+  .exam-type-row{flex-direction:column}
+  .exam-type-btn{min-width:0}
+  .todo-input-row{flex-direction:column}
+  .todo-text-input{min-width:0}
+  .todo-filter-row{gap:4px}
+  .todo-filter-btn{font-size:11px;padding:4px 10px}
+  .fv-grid{grid-template-columns:1fr}
+
+  .tt-result-table{font-size:10px}
+  .tt-result-table th,.tt-result-table td{padding:6px 8px}
+  .tt-room{font-size:14px}
+  .ev-card-title{font-size:18px}
+  .ev-modal{max-width:100%;margin:0 8px}
+  .ev-modal-title{font-size:22px}
+  .time-big{font-size:24px}
+  .time-banner{padding:10px 12px}
+  .room-card-name{font-size:24px}
+
+  .fv-teacher-grid{grid-template-columns:1fr}
+  .fv-teacher-name{font-size:18px}
+}
+@media(max-width:420px){
+  .nav{grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 6px 0}
+  .nav-card{padding:8px 6px}
+  .nav-title{font-size:11px;letter-spacing:0}
+  .nav-badge{display:none}
+  .nav-desc{display:none}
+  .nav-icon{font-size:18px;margin-bottom:0}
+  .tt-grid{grid-template-columns:1fr;gap:6px}
+  .content{padding:8px;margin:0 4px 8px}
+  .hdr-logo{font-size:18px;letter-spacing:3px}
+  .live-bar{font-size:8px}
+  .rooms-grid{grid-template-columns:1fr}
+  .rsel{font-size:11px;padding:8px 8px}
+  .flabel{font-size:8px;letter-spacing:2px}
+}
 </style>
 
 <div id="app">
@@ -364,7 +437,10 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 
   <div class="hdr">
     <div class="hdr-brand">
-      <img src="data:image/jpeg;base64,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" alt="Compiler Society" class="hdr-logo-img">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="6" stroke="#0a7a3a" stroke-width="2.5" fill="none"/>
+        <text x="20" y="27" font-family="VT323,monospace" font-size="26" fill="#0a7a3a" text-anchor="middle" letter-spacing="2">CS</text>
+      </svg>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" alt="Compiler Society" class="hdr-logo-img">
       <div class="hdr-brand-text">
         <div class="hdr-org">COMPILER SOCIETY</div>
         <div class="hdr-logo">FAST NUCES</div>
@@ -381,49 +457,49 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
     </div>
   </div>
 
-  <div class="nav">
-    <div class="nav-card active" id="nc0" onclick="sw(0)">
+  <div class="nav" role="tablist">
+    <button class="nav-card active" id="nc0" onclick="sw(0)" role="tab" aria-selected="true" tabindex="0">
       <div class="nav-badge">PANEL 01</div>
       <div class="nav-icon">&#9632;</div>
       <div class="nav-title">CLASS TIMETABLE</div>
       <div class="nav-desc">DEPT / BATCH / SECTION / DAY</div>
       <div class="nav-indicator"></div>
-    </div>
-    <div class="nav-card" id="nc1" onclick="sw(1)">
+    </button>
+    <button class="nav-card" id="nc1" onclick="sw(1)" role="tab" aria-selected="false" tabindex="-1">
       <div class="nav-badge">PANEL 02</div>
       <div class="nav-icon">&#9633;</div>
       <div class="nav-title">FREE ROOMS</div>
       <div class="nav-desc">BLOCK / FLOOR — SLOT TIMELINE</div>
       <div class="nav-indicator"></div>
-    </div>
-    <div class="nav-card" id="nc2" onclick="sw(2)">
+    </button>
+    <button class="nav-card" id="nc2" onclick="sw(2)" role="tab" aria-selected="false" tabindex="-1">
       <div class="nav-badge">PANEL 03</div>
       <div class="nav-icon">&#9670;</div>
       <div class="nav-title">COMING EVENTS</div>
       <div class="nav-desc">NEXT 30 DAYS — TICKETS</div>
       <div class="nav-indicator"></div>
-    </div>
-    <div class="nav-card" id="nc3" onclick="sw(3)">
+    </button>
+    <button class="nav-card" id="nc3" onclick="sw(3)" role="tab" aria-selected="false" tabindex="-1">
       <div class="nav-badge">PANEL 04</div>
       <div class="nav-icon">&#9956;</div>
       <div class="nav-title">EXAM SCHEDULE</div>
       <div class="nav-desc">S1 / S2 / FINAL EXAMS</div>
       <div class="nav-indicator"></div>
-    </div>
-    <div class="nav-card" id="nc4" onclick="sw(4)">
+    </button>
+    <button class="nav-card" id="nc4" onclick="sw(4)" role="tab" aria-selected="false" tabindex="-1">
       <div class="nav-badge">PANEL 05</div>
       <div class="nav-icon">&#9998;</div>
       <div class="nav-title">TO-DO LIST</div>
       <div class="nav-desc">TASKS &amp; PRIORITIES</div>
       <div class="nav-indicator"></div>
-    </div>
-    <div class="nav-card" id="nc5" onclick="sw(5)">
+    </button>
+    <button class="nav-card" id="nc5" onclick="sw(5)" role="tab" aria-selected="false" tabindex="-1">
       <div class="nav-badge">PANEL 06</div>
       <div class="nav-icon">&#127891;</div>
-      <div class="nav-title">FACULTY VAULT</div>
-      <div class="nav-desc">SCHOOL &amp; DEPT DIRECTORY</div>
+      <div class="nav-title">FACULTY</div>
+      <div class="nav-desc">DIRECTORY</div>
       <div class="nav-indicator"></div>
-    </div>
+    </button>
   </div>
 
   <div class="content">
@@ -442,6 +518,14 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 
         <div class="tt-form">
           <div class="tt-grid">
+            <div>
+              <label class="flabel">SCHOOL</label>
+              <select class="rsel" id="school">
+                <option value="computing">Computing (FSC)</option>
+                <option value="engineering">Engineering (FSE)</option>
+                <option value="business">Business (FSM)</option>
+              </select>
+            </div>
             <div>
               <label class="flabel">DEPARTMENT</label>
               <select class="rsel" id="dept"><option value="">Select Department</option></select>
@@ -466,7 +550,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
         </div>
 
         <div class="tt-out" id="tt-out">
-          <div class="tt-empty-card"><div class="empty">SELECT OPTIONS TO VIEW THE TIMETABLE</div></div>
+          <div class="tt-empty-card"><div class="nav-icon" style="font-size:36px;margin-bottom:8px;color:#3d7a55">&#9632;</div><div class="empty">SELECT OPTIONS ABOVE TO VIEW THE TIMETABLE</div></div>
         </div>
       </div>
     </div>
@@ -543,7 +627,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
         <div>
           <label class="flabel">BATCH YEAR</label>
           <select class="rsel" id="ex-batch">
-            <option>2023</option><option>2024</option><option>2025</option><option>2026</option>
+            <option>2023</option><option>2024</option><option>2025</option>
           </select>
         </div>
         <div>
@@ -579,7 +663,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
         <div class="todo-filter-btn" id="tf-high" onclick="setTodoFilter('high')">🔴 HIGH</div>
         <div class="todo-filter-btn" id="tf-medium" onclick="setTodoFilter('medium')">🟡 MEDIUM</div>
         <div class="todo-filter-btn" id="tf-low" onclick="setTodoFilter('low')">🟢 LOW</div>
-        <button class="todo-clear-done" onclick="clearDone()">✕ CLEAR DONE</button>
+        <button class="todo-clear-done" onclick="clearDone()">&#9658; CLEAR DONE</button>
         <span class="todo-stats" id="todo-stats"></span>
       </div>
       <div class="todo-list" id="todo-list"></div>
@@ -590,12 +674,11 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
       <div class="fv-top-bar">
         <span class="fv-top-label">&#127891; FACULTY VAULT</span>
       </div>
-      
       <div class="fv-form">
         <div class="fv-grid">
           <div>
             <label class="flabel">SCHOOL</label>
-            <select class="rsel" id="fv-school" onchange="onSchoolChange()">
+            <select class="rsel" id="fv-school" onchange="onFvSchoolChange()">
               <option value="">Select School</option>
               <option value="School of computing">School of computing</option>
               <option value="Sciences and Humanities">Sciences and Humanities</option>
@@ -603,7 +686,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
           </div>
           <div>
             <label class="flabel">DEPARTMENT</label>
-            <select class="rsel" id="fv-dept" onchange="onDeptChange()">
+            <select class="rsel" id="fv-dept" onchange="onFvDeptChange()">
               <!-- Will be loaded dynamically -->
             </select>
           </div>
@@ -682,7 +765,7 @@ canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 /* ══════════════════════════════════════════
    TIMETABLE DATA
 ══════════════════════════════════════════ */
-let TT={CS:{"2023":{A:{Monday:[{c:"Data Structures",l:"D-201",t:"08:30-09:50"},{c:"Digital Logic Design",l:"D-301",t:"10:00-11:20"},{c:"Calculus-II",l:"D-101",t:"01:00-02:20"}],Tuesday:[{c:"OOP [G-I]",l:"D-Lab1",t:"08:30-09:50"},{c:"Islamic Studies",l:"D-201",t:"11:30-12:50"}],Wednesday:[{c:"Data Structures",l:"D-201",t:"10:00-11:20"},{c:"Communication Skills",l:"D-302",t:"01:00-02:20"}],Thursday:[{c:"DLD Lab",l:"D-Lab2",t:"08:30-09:50"},{c:"Linear Algebra",l:"D-101",t:"11:30-12:50"}],Friday:[{c:"Friday Lecture",l:"D-Audi",t:"01:30-02:20"}]},B:{Monday:[{c:"Programming Fundamentals",l:"D-101",t:"08:30-09:50"},{c:"Calculus-I",l:"D-201",t:"10:00-11:20"}],Tuesday:[{c:"MLOPs [G-I]",l:"D-401",t:"10:00-11:20"},{c:"Entre",l:"D-313",t:"11:30-12:50"},{c:"Fund of SPM [G-I]",l:"D-316",t:"01:00-02:20"},{c:"Agentic AI [G-I]",l:"D-402",t:"01:00-02:20"}],Wednesday:[{c:"OOP",l:"D-Lab1",t:"10:00-11:20"}],Thursday:[{c:"Discrete Structures",l:"D-301",t:"08:30-09:50"}],Friday:[{c:"Pakistan Studies",l:"D-201",t:"11:00-12:00"}]},C:{Monday:[{c:"Web Engineering",l:"D-301",t:"10:00-11:20"}],Tuesday:[{c:"Database Systems",l:"D-313",t:"08:30-09:50"}],Wednesday:[{c:"Computer Networks",l:"D-402",t:"01:00-02:20"}],Thursday:[{c:"Software Engineering",l:"D-316",t:"11:30-12:50"}],Friday:[]},D:{Monday:[{c:"Compiler Construction",l:"D-401",t:"01:00-02:20"}],Tuesday:[{c:"Operating Systems",l:"D-302",t:"10:00-11:20"}],Wednesday:[],Thursday:[{c:"Theory of Automata",l:"D-201",t:"08:30-09:50"}],Friday:[{c:"Elective",l:"D-501",t:"11:30-12:50"}]}},"2024":{A:{Monday:[{c:"Programming Fundamentals",l:"D-101",t:"08:30-09:50"},{c:"Calculus-I",l:"D-201",t:"10:00-11:20"}],Tuesday:[{c:"PF Lab",l:"D-Lab1",t:"08:30-09:50"}],Wednesday:[{c:"Discrete Structures",l:"D-301",t:"11:30-12:50"}],Thursday:[{c:"English Composition",l:"D-102",t:"10:00-11:20"}],Friday:[]},B:{Monday:[{c:"Calculus-I",l:"D-202",t:"10:00-11:20"}],Tuesday:[{c:"Programming Fundamentals",l:"D-102",t:"08:30-09:50"}],Wednesday:[{c:"PF Lab",l:"D-Lab2",t:"08:30-09:50"}],Thursday:[{c:"Islamic Studies",l:"D-201",t:"11:30-12:50"}],Friday:[]},C:{Monday:[],Tuesday:[{c:"Intro to Computing",l:"D-101",t:"10:00-11:20"}],Wednesday:[],Thursday:[],Friday:[]},D:{Monday:[{c:"Linear Algebra",l:"D-301",t:"01:00-02:20"}],Tuesday:[],Wednesday:[{c:"Applied Physics",l:"D-201",t:"10:00-11:20"}],Thursday:[],Friday:[]}},"2025":{A:{Monday:[{c:"Machine Learning",l:"D-402",t:"10:00-11:20"}],Tuesday:[{c:"Deep Learning",l:"D-401",t:"01:00-02:20"}],Wednesday:[{c:"CV Lab",l:"D-Lab1",t:"08:30-09:50"}],Thursday:[{c:"NLP",l:"D-313",t:"11:30-12:50"}],Friday:[]},B:{Monday:[{c:"Big Data",l:"D-316",t:"01:00-02:20"}],Tuesday:[{c:"Cloud Computing",l:"D-501",t:"10:00-11:20"}],Wednesday:[],Thursday:[{c:"Cyber Security",l:"D-302",t:"08:30-09:50"}],Friday:[]},C:{Monday:[],Tuesday:[{c:"Mobile App Dev",l:"D-Lab2",t:"10:00-11:20"}],Wednesday:[{c:"Game Dev",l:"D-401",t:"01:00-02:20"}],Thursday:[],Friday:[]},D:{Monday:[{c:"Blockchain",l:"D-402",t:"08:30-09:50"}],Tuesday:[],Wednesday:[{c:"AR/VR Dev",l:"D-501",t:"11:30-12:50"}],Thursday:[{c:"IoT",l:"D-316",t:"01:00-02:20"}],Friday:[]}},"2026":{A:{Monday:[{c:"Senior Project I",l:"D-502",t:"10:00-11:20"}],Tuesday:[{c:"Research Methods",l:"D-313",t:"08:30-09:50"}],Wednesday:[],Thursday:[{c:"Tech Entrepreneurship",l:"D-401",t:"01:00-02:20"}],Friday:[]},B:{Monday:[],Tuesday:[{c:"Capstone Design",l:"D-502",t:"10:00-11:20"}],Wednesday:[{c:"Industry Seminar",l:"D-Audi",t:"02:30-03:30"}],Thursday:[],Friday:[]},C:{Monday:[{c:"Final Year Project",l:"D-Lab1",t:"08:30-09:50"}],Tuesday:[],Wednesday:[],Thursday:[{c:"Business Communication",l:"D-201",t:"10:00-11:20"}],Friday:[]},D:{Monday:[],Tuesday:[{c:"Professional Ethics",l:"D-302",t:"11:30-12:50"}],Wednesday:[{c:"Project Management",l:"D-313",t:"01:00-02:20"}],Thursday:[],Friday:[]}}},AI:{"2023":{A:{Monday:[{c:"Machine Learning",l:"D-402",t:"10:00-11:20"},{c:"Data Mining",l:"D-313",t:"01:00-02:20"}],Tuesday:[{c:"Deep Learning",l:"D-401",t:"08:30-09:50"}],Wednesday:[{c:"ML Lab",l:"D-Lab1",t:"10:00-11:20"}],Thursday:[{c:"Computer Vision",l:"D-402",t:"11:30-12:50"}],Friday:[]},B:{Monday:[{c:"NLP",l:"D-316",t:"08:30-09:50"}],Tuesday:[{c:"Reinforcement Learning",l:"D-401",t:"10:00-11:20"},{c:"AI Ethics",l:"D-313",t:"01:00-02:20"}],Wednesday:[],Thursday:[{c:"Robot Programming",l:"D-Lab2",t:"08:30-09:50"}],Friday:[]},C:{Monday:[],Tuesday:[{c:"Bayesian ML",l:"D-501",t:"10:00-11:20"}],Wednesday:[{c:"Graph Neural Nets",l:"D-402",t:"01:00-02:20"}],Thursday:[],Friday:[]},D:{Monday:[{c:"Generative AI",l:"D-401",t:"01:00-02:20"}],Tuesday:[],Wednesday:[{c:"Agentic Systems",l:"D-402",t:"10:00-11:20"}],Thursday:[{c:"LLM Fine-tuning",l:"D-316",t:"11:30-12:50"}],Friday:[]}},"2024":{A:{Monday:[{c:"Intro to AI",l:"D-201",t:"10:00-11:20"}],Tuesday:[{c:"Python for AI",l:"D-Lab1",t:"08:30-09:50"}],Wednesday:[{c:"Stats for ML",l:"D-301",t:"11:30-12:50"}],Thursday:[],Friday:[]},B:{Monday:[{c:"Linear Algebra for AI",l:"D-101",t:"08:30-09:50"}],Tuesday:[{c:"AI Lab",l:"D-Lab2",t:"10:00-11:20"}],Wednesday:[],Thursday:[{c:"Probability Theory",l:"D-201",t:"01:00-02:20"}],Friday:[]},C:{Monday:[],Tuesday:[],Wednesday:[{c:"Data Analysis",l:"D-313",t:"10:00-11:20"}],Thursday:[],Friday:[]},D:{Monday:[{c:"Foundations of AI",l:"D-302",t:"11:30-12:50"}],Tuesday:[],Wednesday:[],Thursday:[],Friday:[]}},"2025":{A:{Monday:[{c:"Advanced ML",l:"D-402",t:"10:00-11:20"}],Tuesday:[{c:"Transformer Models",l:"D-401",t:"01:00-02:20"}],Wednesday:[],Thursday:[{c:"MLOps",l:"D-316",t:"08:30-09:50"}],Friday:[]},B:{Monday:[],Tuesday:[{c:"Speech Recognition",l:"D-313",t:"10:00-11:20"}],Wednesday:[{c:"AI for Healthcare",l:"D-501",t:"01:00-02:20"}],Thursday:[],Friday:[]},C:{Monday:[{c:"Robotics",l:"D-Lab1",t:"08:30-09:50"}],Tuesday:[],Wednesday:[],Thursday:[{c:"Autonomous Vehicles",l:"D-402",t:"10:00-11:20"}],Friday:[]},D:{Monday:[],Tuesday:[{c:"AI Security",l:"D-302",t:"08:30-09:50"}],Wednesday:[{c:"Explainable AI",l:"D-313",t:"11:30-12:50"}],Thursday:[],Friday:[]}},"2026":{A:{Monday:[{c:"AI Research Project",l:"D-502",t:"10:00-11:20"}],Tuesday:[{c:"AI Seminar",l:"D-Audi",t:"01:00-02:20"}],Wednesday:[],Thursday:[],Friday:[]},B:{Monday:[],Tuesday:[{c:"Capstone AI",l:"D-Lab1",t:"08:30-09:50"}],Wednesday:[{c:"AI Product Dev",l:"D-501",t:"10:00-11:20"}],Thursday:[],Friday:[]},C:{Monday:[],Tuesday:[],Wednesday:[{c:"Final Project",l:"D-502",t:"08:30-09:50"}],Thursday:[{c:"Innovation Lab",l:"D-Lab2",t:"01:00-02:20"}],Friday:[]},D:{Monday:[{c:"Thesis Writing",l:"D-313",t:"11:30-12:50"}],Tuesday:[],Wednesday:[],Thursday:[],Friday:[]}}}};
+let TT={};
 
 const DEFAULT_BLOCK_FLOORS={
   A:{
@@ -776,22 +859,24 @@ function isLabFloor(floorName){
    - Rebuilds TT in the same shape used by Class Timetable and Free Rooms
    - Refreshes every 10 minutes without redeploying on Vercel
 ══════════════════════════════════════════ */
-const GOOGLE_SHEET_ID="1ZQJqdArlwCS965uw4sbJrB6j8rEPfZerMT7X8qkXSzY";
-const GOOGLE_SHEET_TABS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const SCHOOLS={
+  computing:{id:"1ZQJqdArlwCS965uw4sbJrB6j8rEPfZerMT7X8qkXSzY",tabs:["Monday","Tuesday","Wednesday","Thursday","Friday"],label:"Computing (FSC)"},
+  engineering:{id:"1S3mWYvoM7HbIeiqAbt65FngdmYDUA8MWOQSjcUYsFXU",tabs:["Monday"],label:"Engineering (FSE)"},
+  business:{id:"1m5yFyi0QgWx0JhdEicQQL2JOEpSmcmVDOIi15_4p9Dw",tabs:["Monday"],label:"Business (FSM)"},
+};
+const GOOGLE_SHEET_ID=SCHOOLS.computing.id;
+const GOOGLE_SHEET_TABS=SCHOOLS.computing.tabs;
 const GOOGLE_SHEET_REFRESH_MS=15*60*1000;
 const CD_SHEET_REFRESH_MS=15*60*1000;
-const SEMESTER_BASE_YEAR=2026; // Spring-2026 timetable: sem 2=>2025, sem 4=>2024, sem 6=>2023, sem 8=>2022
 let _sheetTimer=null;
 let _cdSheetTimer=null;
 let _sheetHadSuccessfulLoad=false;
 let CD_ROOM_OCCUPANCY={};
 let _cdSheetLastSync=null;
 
-const DEPT_ORDER=["BS CS","BS AI","BS SE","BS DS","BS CY"];
 
 function cloneFloors(obj){return JSON.parse(JSON.stringify(obj));}
 function cleanTxt(v){return String(v??'').replace(/\u00a0/g,' ').replace(/[\t ]+/g,' ').trim();}
-function normKey(v){return cleanTxt(v).toLowerCase().replace(/[^a-z0-9]+/g,'');}
 function oneLine(v){return cleanTxt(v).replace(/\s+/g,' ');}
 function getGoogleSheetId(idOrUrl) {
   if (!idOrUrl) return "";
@@ -804,7 +889,8 @@ function gvizUrl(sheetName){
 }
 
 function timetableApiUrl(){
-  return `/api/timetable?cachebust=${Date.now()}`;
+  const school=document.getElementById('school')?.value||'computing';
+  return `db/timetable-${school}.json?cachebust=${Date.now()}`;
 }
 function cdRoomsApiUrl(){
   return `/api/timetable?rooms=cd&cachebust=${Date.now()}`;
@@ -899,7 +985,7 @@ function rebuildSlotsFromTimetable(tt){
 function legacyTTToReferenceTT(tt){
   const out={};
   Object.entries(tt||{}).forEach(([depCode,batches])=>{
-    const depLabel=depCode.startsWith('BS ')?depCode:`BS ${depCode}`;
+    const depLabel=depCode.startsWith('BS ')||depCode.startsWith('MS ')?depCode:`BS ${depCode}`;
     out[depLabel]=out[depLabel]||{};
     Object.entries(batches||{}).forEach(([batch,sections])=>{
       out[depLabel][batch]=out[depLabel][batch]||{};
@@ -941,46 +1027,6 @@ function applyTimetablePayload(payload,sourceLabel){
   if(p1&&p1.classList.contains('on')) onDayChange();
 }
 
-function deptFromText(text){
-  const t=cleanTxt(text).toUpperCase();
-  if(/\b(BS\s*)?\(?AI\)?\b|\bBAI\b|ARTIFICIAL\s+INTELLIGENCE/.test(t)) return 'AI';
-  if(/\b(BS\s*)?\(?CS\)?\b|\bBCS\b|COMPUTER\s+SCIENCE/.test(t)) return 'CS';
-  return null;
-}
-function batchFromSemester(sem){
-  const n=Number(sem);
-  if(!n||n<1||n>12) return null;
-  return String(SEMESTER_BASE_YEAR-Math.ceil(n/2));
-}
-function parseClassContext(text){
-  const raw=cleanTxt(text);
-  const t=raw.toUpperCase();
-  let dept=deptFromText(t);
-  let batch=(t.match(/\b20\d{2}\b/)||[])[0]||null;
-  let section=null,semester=null;
-
-  const patterns=[
-    /\bB(?:S)?\s*\(?\s*(CS|AI)\s*\)?\s*[- ]?([0-9]{1,2})?\s*[- ]?([A-D])\b/i,
-    /\bB(CS|AI)\s*[- ]?([0-9]{1,2})?\s*[- ]?([A-D])\b/i,
-    /\b(CS|AI)\s*[- ]?(20\d{2})\s*[- ]?([A-D])\b/i,
-    /\b(CS|AI)\s*[- ]?([0-9]{1,2})\s*[- ]?([A-D])\b/i,
-    /\b(?:SEC(?:TION)?\s*[-:]?\s*)([A-D])\b/i,
-    /\b([0-9]{1,2})([A-D])\b/i
-  ];
-  for(const p of patterns){
-    const m=raw.match(p);
-    if(!m) continue;
-    if(m[1]&&/^(CS|AI)$/i.test(m[1])) dept=dept||m[1].toUpperCase();
-    if(m[2]&&/^20\d{2}$/.test(m[2])) batch=batch||m[2];
-    else if(m[2]&&/^\d{1,2}$/.test(m[2])) semester=semester||m[2];
-    if(m[3]&&/^[A-D]$/i.test(m[3])) section=m[3].toUpperCase();
-    else if(m[1]&&/^[A-D]$/i.test(m[1])) section=m[1].toUpperCase();
-    else if(m[2]&&/^[A-D]$/i.test(m[2])) section=m[2].toUpperCase();
-  }
-  if(!batch&&semester) batch=batchFromSemester(semester);
-  return (dept&&batch&&section)?{dept,batch,section}:null;
-}
-
 function normalizeDay(day){
   const t=cleanTxt(day).toLowerCase();
   return DAYS.find(d=>t.includes(d.toLowerCase()))||null;
@@ -995,7 +1041,7 @@ function parseClock(h,mm,ampm){
   const ap=(ampm||'').toUpperCase();
   if(ap==='PM'&&hour<12) hour+=12;
   if(ap==='AM'&&hour===12) hour=0;
-  if(!ap&&hour>=1&&hour<=6) hour+=12; // FAST timetable style: 01:00 means 1 PM
+  if(!ap&&hour>=1&&hour<=6) hour+=12;
   return hour*60+minute;
 }
 function normalizeTimeSlot(text){
@@ -1017,80 +1063,26 @@ function normalizeRoomName(room){
   let r=cleanTxt(room).toUpperCase();
   r=r.replace(/\s+/g,' ');
   let m;
-
-  // C-301, D-301, A-Mehran-1, B-Digital
   m=r.match(/^([A-D])\s*[-]\s*(\d{3}|(?:IT\s*)?LAB\s*\d+|MARGALA\s*\d*|RAWAL\s*\d*|GPU\s*LAB|MEHRAN\s*\d*|CALL-\d+|DIGITAL\b)/i);
   if(m) return `${m[1].toUpperCase()}-${m[2].toUpperCase().replace(/\s+/g,' ').trim()}`;
-
-  // C 301 → C-301
   r=r.replace(/\b([A-D])\s+(\d{3})\b/,'$1-$2');
-
-  // D IT Lab 1 → D-IT Lab 1
   r=r.replace(/\b([A-D])\s+(IT\s+)?LAB\s*[-#]?\s*(\d+)\b/i,'$1-$2LAB $3');
-
-  // C Margala 1, C Rawal 4
   r=r.replace(/\b([A-D])\s+(MARGALA|RAWAL)\s+(\d+)\b/i,'$1-$2 $3');
-
-  // C GPU Lab
   r=r.replace(/\b([A-D])\s+GPU\s+LAB\b/i,'$1-GPU LAB');
-
-  // A Mehran 1, A CALL 1
   r=r.replace(/\b([A-D])\s+(MEHRAN|CALL)\s*[-#]?\s*(\d*)\b/i,'$1-$2 $3').trim();
-
-  // B Digital
   r=r.replace(/\b([A-D])\s+(DIGITAL)\b/i,'$1-$2');
-
-  // Cyber (D-514)
   m=r.match(/CYBER\s*\(?\s*([A-D])-(\d{3})/i);
   if(m) return `Cyber (${m[1].toUpperCase()}-${m[2]})`;
-
-  // Margala Lab, Rawal Lab (legacy format)
   m=r.match(/^(MARGALA|RAWAL|MEHRAN|KHYBER|CALL|DLD|GPU)\s+LABS?\s*\(?\s*(\d+)?\s*\)?/i);
   if(m) return `${m[1][0]}${m[1].slice(1).toLowerCase()} Lab${m[2]?' '+m[2]:''}`.toUpperCase();
-
   if(/\bAUDI(TORIUM)?\b/.test(r)){
     if(/\bA\b/.test(r)||/^A-/.test(r)) return 'A-AUDI';
     return 'D-AUDI';
   }
   return r;
 }
+
 function sameRoom(a,b){return normalizeRoomName(a)===normalizeRoomName(b);}
-function extractRoom(text){
-  const t=cleanTxt(text);
-  const tests=[
-    /\b([A-D])\s*[- ]\s*(\d{3})\b/i,
-    /\bD\s*[- ]?\s*(?:IT\s*)?Lab\s*[-#]?\s*(\d+)\b/i,
-    /\b([CD])\s*[- ]?\s*Lab\s*[-#]?\s*(\d+)\b/i,
-    /\b(Margala|Rawal|Mehran|Khyber|Call|DLD|GPU)\s+Labs?\s*\(?\s*(\d+)?\s*\)?/i,
-    /\bAudi(?:torium)?\b/i
-  ];
-  for(const re of tests){
-    const m=t.match(re);
-    if(!m) continue;
-    if(re===tests[0]) return `${m[1].toUpperCase()}-${m[2]}`;
-    if(re===tests[1]) return `D-IT Lab ${m[1]}`;
-    if(re===tests[2]) return `${m[1].toUpperCase()}-Lab${m[2]}`;
-    if(re===tests[3]) return `${m[1][0].toUpperCase()+m[1].slice(1)} Lab${m[2]?' '+m[2]:''}`;
-    return 'D-Audi';
-  }
-  return null;
-}
-function stripRoomAndTime(text){
-  return cleanTxt(text)
-    .replace(/\b[A-D]\s*[- ]\s*\d{3}\b/ig,' ')
-    .replace(/\bD\s*[- ]?\s*(?:IT\s*)?Lab\s*[-#]?\s*\d+\b/ig,' ')
-    .replace(/\b[CD]\s*[- ]?\s*Lab\s*[-#]?\s*\d+\b/ig,' ')
-    .replace(/\b(Margala|Rawal|Mehran|Khyber|Call|DLD|GPU)\s+Labs?\s*\(?\s*\d*\s*\)?/ig,' ')
-    .replace(/\bAudi(?:torium)?\b/ig,' ')
-    .replace(/\d{1,2}[:.]\d{2}\s*(AM|PM)?\s*(?:-|–|—|to)\s*\d{1,2}[:.]\d{2}\s*(AM|PM)?/ig,' ')
-    .trim();
-}
-function extractCourse(text){
-  const parts=String(text??'').split(/\n|\r|;/).map(stripRoomAndTime).map(cleanTxt).filter(Boolean);
-  const ignored=/^(ROOM|VENUE|LAB|LECTURE|TUTORIAL|THEORY|PRACTICAL|TEACHER|INSTRUCTOR)$/i;
-  const chosen=parts.find(p=>p.length>2&&!ignored.test(p)&&!parseClassContext(p));
-  return chosen||'';
-}
 
 function addCourseToTT(target,{dept,batch,section,day,course,room,time}){
   if(!dept||!batch||!section||!day||!course||!room||!time) return false;
@@ -1107,131 +1099,6 @@ function countTTEntries(tt){
   let n=0;
   Object.values(tt).forEach(batches=>Object.values(batches).forEach(sections=>Object.values(sections).forEach(days=>Object.values(days).forEach(arr=>n+=arr.length))));
   return n;
-}
-
-function parseDatabaseRows(grid,tabName,target){
-  let added=0;
-  for(let r=0;r<Math.min(grid.length,15);r++){
-    const header=grid[r].map(normKey);
-    const findIdx=(names)=>header.findIndex(h=>names.some(n=>h.includes(n)));
-    const idx={
-      dept:findIdx(['department','dept','program','degree']),
-      batch:findIdx(['batch','year','session']),
-      section:findIdx(['section','sec']),
-      class:findIdx(['class','group']),
-      day:findIdx(['day']),
-      time:findIdx(['time','slot']),
-      course:findIdx(['course','subject','title']),
-      room:findIdx(['room','venue','location','classroom'])
-    };
-    if(idx.time<0||idx.course<0||idx.room<0) continue;
-    for(let i=r+1;i<grid.length;i++){
-      const row=grid[i];
-      const time=normalizeTimeSlot(row[idx.time]);
-      const day=(idx.day>=0?normalizeDay(row[idx.day]):null)||normalizeDay(tabName);
-      const room=extractRoom(row[idx.room])||cleanTxt(row[idx.room]);
-      const course=cleanTxt(row[idx.course]);
-      const meta=parseClassContext([row[idx.class],row[idx.dept],row[idx.batch],row[idx.section],row.join(' ')].filter(Boolean).join(' '));
-      if(meta&&addCourseToTT(target,{...meta,day,time,room,course})) added++;
-    }
-    break;
-  }
-  return added;
-}
-
-function collectHeaderContext(grid,row,col){
-  const bits=[];
-  for(let rr=Math.max(0,row-12);rr<row;rr++){
-    for(let cc=Math.max(0,col-5);cc<=Math.min((grid[rr]||[]).length-1,col+5);cc++){
-      const v=cleanTxt(grid[rr][cc]);
-      if(v) bits.push(v);
-    }
-  }
-  for(let cc=0;cc<col;cc++){
-    const v=cleanTxt(grid[row][cc]);
-    if(v&&!normalizeTimeSlot(v)) bits.push(v);
-  }
-  return bits.join(' ');
-}
-
-function stripClassCodes(text){
-  return cleanTxt(text)
-    .replace(/\bB(?:S)?\s*\(?\s*(CS|AI)\s*\)?\s*[- ]?\d{1,2}\s*[- ]?[A-D]\b/ig,' ')
-    .replace(/\bB(CS|AI)\s*[- ]?\d{1,2}\s*[- ]?[A-D]\b/ig,' ')
-    .replace(/\b(CS|AI)\s*[- ]?\d{1,2}\s*[- ]?[A-D]\b/ig,' ')
-    .replace(/\bSECTION\s*[-:]?\s*[A-D]\b/ig,' ')
-    .replace(/\bSEM(?:ESTER)?\s*[-:]?\s*\d{1,2}\b/ig,' ')
-    .trim();
-}
-
-function findNearestTime(grid,row,col){
-  // 1) time slot on the same row, usually the left-most time label
-  const rowSlot=normalizeTimeSlot((grid[row]||[]).join(' '));
-  if(rowSlot) return rowSlot;
-  // 2) time slot above the current column, for layouts where time is the column header
-  for(let rr=row-1;rr>=Math.max(0,row-12);rr--){
-    const slot=normalizeTimeSlot(cleanTxt((grid[rr]||[])[col]));
-    if(slot) return slot;
-  }
-  // 3) nearby header area
-  const headerSlot=normalizeTimeSlot(collectHeaderContext(grid,row,col));
-  return headerSlot;
-}
-
-function findNearestRoom(grid,row,col,cell){
-  // Room may be in the cell, same row, left side, or column header above.
-  let room=extractRoom(cell);
-  if(room) return room;
-  const rowVals=grid[row]||[];
-  for(let cc=Math.max(0,col-6);cc<=Math.min(rowVals.length-1,col+2);cc++){
-    room=extractRoom(rowVals[cc]);
-    if(room) return room;
-  }
-  for(let rr=row-1;rr>=Math.max(0,row-15);rr--){
-    room=extractRoom((grid[rr]||[])[col]);
-    if(room) return room;
-  }
-  room=extractRoom(collectHeaderContext(grid,row,col));
-  return room;
-}
-
-function extractCourseFromTimetableCell(cell){
-  const cleaned=stripClassCodes(stripRoomAndTime(cell));
-  const parts=String(cleaned).split(/\n|\r|;|\|/).map(cleanTxt).filter(Boolean);
-  const ignored=/^(ROOM|VENUE|LAB|LECTURE|TUTORIAL|THEORY|PRACTICAL|TEACHER|INSTRUCTOR|FACULTY|CLASS|SECTION|TIME)$/i;
-  const chosen=parts.find(p=>p.length>2&&!ignored.test(p)&&!normalizeTimeSlot(p));
-  return chosen||'';
-}
-
-function parseMatrixRows(grid,tabName,target){
-  const day=normalizeDay(tabName);
-  if(!day) return 0;
-  let added=0;
-  for(let r=0;r<grid.length;r++){
-    const row=grid[r]||[];
-    for(let c=0;c<row.length;c++){
-      const cell=cleanTxt(row[c]);
-      if(!cell||normalizeTimeSlot(cell)) continue;
-      const time=findNearestTime(grid,r,c);
-      if(!time) continue;
-      const context=`${collectHeaderContext(grid,r,c)} ${row.slice(Math.max(0,c-4),Math.min(row.length,c+5)).join(' ')} ${cell}`;
-      const meta=parseClassContext(context);
-      const room=findNearestRoom(grid,r,c,cell);
-      const course=extractCourseFromTimetableCell(cell);
-      if(meta&&room&&course&&addCourseToTT(target,{...meta,day,time,room,course})) added++;
-    }
-  }
-  return added;
-}
-
-function buildTTFromSheets(sheets){
-  const next={};
-  sheets.forEach(({name,grid})=>{
-    parseDatabaseRows(grid,name,next);
-    parseMatrixRows(grid,name,next);
-  });
-  Object.values(next).forEach(batches=>Object.values(batches).forEach(sections=>Object.values(sections).forEach(days=>Object.values(days).forEach(arr=>arr.sort((a,b)=>slotToMinutes(a.t.split('-')[0])-slotToMinutes(b.t.split('-')[0]))))));
-  return next;
 }
 
 function inferRoomLocation(room){
@@ -1323,7 +1190,7 @@ function cellToOccupancyInfo(cell){
   const t=oneLine(cell);
   if(!t||/^reserved$/i.test(t)) return null;
   const parsed=parseTimetableCell(t);
-  if(parsed) return {course:parsed.course,dept:`BS ${parsed.depts[0]}`,batch:parsed.batch,section:parsed.section};
+  if(parsed) return {course:parsed.course,dept:parsed.depts[0],batch:parsed.batch,section:parsed.section};
   return {course:(t.replace(/\s*\([^)]*\).*$/,'').trim()||t),dept:'',batch:'',section:''};
 }
 function parseRoomBlockRowsCD(grid,startRow,endRow,block,day,target){
@@ -1430,12 +1297,13 @@ function readTTPrefs(){
   }
 }
 function saveTTPrefs(){
+  const school=document.getElementById('school')?.value||'computing';
   const dept=document.getElementById('dept')?.value||'';
   const batch=document.getElementById('batch')?.value||'';
   const day=document.getElementById('day')?.value||'';
   const sec=document.getElementById('sec')?.value||'';
   try{
-    localStorage.setItem(TT_PREF_KEY,JSON.stringify({dept,batch,day,sec}));
+    localStorage.setItem(TT_PREF_KEY,JSON.stringify({school,dept,batch,day,sec}));
   }catch(e){}
 }
 
@@ -1444,13 +1312,6 @@ function formatDeptLabel(dept){
 }
 
 function sortDeptCodes(a,b){
-  const ai=DEPT_ORDER.indexOf(a);
-  const bi=DEPT_ORDER.indexOf(b);
-  if(ai>=0||bi>=0){
-    if(ai<0) return 1;
-    if(bi<0) return -1;
-    return ai-bi;
-  }
   return a.localeCompare(b);
 }
 
@@ -1480,9 +1341,10 @@ function timeToNumber(timeStr){
 }
 
 function refreshTTFilters(){
-  const deptSel=document.getElementById('dept'),batchSel=document.getElementById('batch'),secSel=document.getElementById('sec'),daySel=document.getElementById('day');
-  if(!deptSel||!batchSel||!secSel) return;
+  const schoolSel=document.getElementById('school'),deptSel=document.getElementById('dept'),batchSel=document.getElementById('batch'),secSel=document.getElementById('sec'),daySel=document.getElementById('day');
+  if(!schoolSel||!deptSel||!batchSel||!secSel) return;
   const prefs=readTTPrefs();
+  if(prefs.school&&[...schoolSel.options].some(o=>o.value===prefs.school)) schoolSel.value=prefs.school;
   const depts=Object.keys(TT).sort(sortDeptCodes);
   fillSelectOptions(deptSel,depts,formatDeptLabel,'-- Department --');
   if(prefs.dept&&depts.includes(prefs.dept)) deptSel.value=prefs.dept;
@@ -1494,23 +1356,50 @@ function refreshTTFilters(){
   const secs=Object.keys(((TT[dep]||{})[bat])||{}).sort();
   fillSelectOptions(secSel,secs,null,'-- Section --');
   if(prefs.sec&&secs.includes(prefs.sec)) secSel.value=prefs.sec;
+  else if(secs.length===1) secSel.value=secs[0];
   if(daySel&&prefs.day&&[...daySel.options].some(opt=>opt.value===prefs.day)) daySel.value=prefs.day;
   else setDefaultDay();
 }
+function onSchoolChange(){
+  saveTTPrefs();
+  const schoolSel=document.getElementById('school');
+  if(!schoolSel) return;
+  const school=schoolSel.value;
+  document.getElementById('dept').innerHTML='<option value="">-- Department --</option>';
+  document.getElementById('batch').innerHTML='<option value="">-- Batch --</option>';
+  document.getElementById('sec').innerHTML='<option value="">-- Section --</option>';
+  document.getElementById('tt-out').innerHTML='<div class="tt-empty-card"><div class="live-dot" style="margin:0 auto 10px"></div><div class="empty">LOADING TIMETABLE FOR<br>'+SCHOOLS[school].label+'...</div></div>';
+  refreshTimetableFromGoogleSheet();
+}
 function setupTTFilterListeners(){
-  const deptSel=document.getElementById('dept'),batchSel=document.getElementById('batch'),secSel=document.getElementById('sec'),daySel=document.getElementById('day');
-  if(deptSel&&!deptSel.dataset.liveBound){
+  const schoolSel=document.getElementById('school'),deptSel=document.getElementById('dept'),batchSel=document.getElementById('batch'),secSel=document.getElementById('sec'),daySel=document.getElementById('day');
+  if(schoolSel&&!schoolSel.dataset.liveBound){
+    schoolSel.dataset.liveBound='1';
+    schoolSel.addEventListener('change',()=>{onSchoolChange();});
+  }
+ if(deptSel&&!deptSel.dataset.liveBound){
     deptSel.dataset.liveBound='1';
-    deptSel.addEventListener('change',()=>{refreshTTFilters();saveTTPrefs();loadTT();});
+    deptSel.addEventListener('change',()=>{
+      const dep=deptSel.value;
+      const batches=Object.keys(TT[dep]||{}).sort((a,b)=>Number(b)-Number(a));
+      fillSelectOptions(batchSel,batches,null,'-- Batch --');
+      fillSelectOptions(secSel,[],null,'-- Section --');
+      saveTTPrefs();loadTT();
+    });
   }
   if(batchSel&&!batchSel.dataset.liveBound){
     batchSel.dataset.liveBound='1';
-    batchSel.addEventListener('change',()=>{refreshTTFilters();saveTTPrefs();loadTT();});
+    batchSel.addEventListener('change',()=>{
+      const dep=deptSel.value,bat=batchSel.value;
+      const secs=Object.keys(((TT[dep]||{})[bat])||{}).sort();
+      fillSelectOptions(secSel,secs,null,'-- Section --');
+      if(secs.length===1) secSel.value=secs[0];
+      saveTTPrefs();loadTT();
+    });
   }
   [secSel,daySel].forEach(sel=>{
     if(sel&&!sel.dataset.liveBound){sel.dataset.liveBound='1';sel.addEventListener('change',()=>{saveTTPrefs();loadTT();});}
   });
-  // Don't populate here — wait for API or fallback
 }
 
 function refreshRoomSelectorsAfterDataUpdate(){
@@ -1563,7 +1452,7 @@ const BATCH_MAP={"25":"2025","24":"2024","22":"2022"};
 // Cell regex: "OOP (CS-E)" or "PF (CS-C, 25)" or "AI Lab (AI/DS-A, 24)"
 // or "NLP (DS, Gp-I)" or "Civics (CS-D) 09:00-10:45 Extended till 11:20"
 // Section is optional: "(DS, Gp-I)" has dept DS, no section, group Gp-I
-const CELL_REGEX=/(.+?)\s*\(([A-Z]+(?:\/[A-Z]+)*)(?:-([A-Z0-9]+))?(?:,\s*(?:Gp?-([IV]+)|(\d{2})))?\s*\)/i;
+const CELL_REGEX=/(.+?)\s*\(([A-Z]+(?:\s*[\/,]\s*(?!GP?\b)[A-Z]+)*)(?:-([A-Z]+)(\d+)?)?(?:,\s*(?:Gp?-([IV]+)|(\d{2})))?\s*\)/i;
 
 function inferBatchFromCourse(courseName) {
   const name = String(courseName || "").toUpperCase();
@@ -1594,18 +1483,21 @@ function parseTimetableCell(text){
   const core=parenEnd>=0?t.slice(0,parenEnd+1):t;
   const m=core.match(CELL_REGEX);
   if(!m) return null;
-  const course=m[1].trim();
+  let course=m[1].trim();
   const deptStr=m[2];
-  const section=m[3]; // May be undefined (e.g. "NLP (DS, Gp-I)")
+  let section=m[3]; // May be undefined (e.g. "NLP (DS, Gp-I)")
+  const subgroup=m[4]; // trailing digit e.g. "CS-B1" -> section "B", subgroup "1"
   // Skip entries without a section letter — can't assign to a specific section
-  if(!section) return null;
-  const batchShort=m[5];
+  const group=m[5];
+  if(!section&&group) section=`G-${group.toUpperCase()}`;
+  if(subgroup) course=`${course} (Gp ${subgroup})`;
+  const batchShort=m[6];
   let batch=batchShort?(BATCH_MAP[batchShort]||"20"+batchShort):null;
   if(!batch){
     batch=inferBatchFromCourse(course)||"2023";
   }
-  const depts=deptStr.includes("/")?deptStr.split("/"):[deptStr];
-  return {depts,section,batch,course};
+  const depts=deptStr.split(/\s*[\/,]\s*/).map(dept=>dept.trim().toUpperCase()).filter(Boolean);
+  return {depts,section:section||null,batch,course};
 }
 
 function findHeaderRow(grid){
@@ -1661,56 +1553,7 @@ const LAB_BLOCK={
   slotMap:{1:"08:30-11:15",11:"11:30-02:15",21:"02:30-05:15",31:"05:20-08:05"}
 };
 
-function slotForColumn(col,slotCols){
-  let chosen=null;
-  for(const slotCol of slotCols){
-    if(slotCol<=col) chosen=slotCol;
-  }
-  return chosen;
-}
-
-function parseRoomBlockRows(grid,startRow,endRow,block,day,target){
-  let added=0;
-  for(let r=startRow;r<Math.min(endRow,grid.length);r++){
-    const row=grid[r]||[];
-    const room=normalizeRoomName(oneLine(row[block.roomCol]||""));
-    if(!room||room.length<2||/reserved|tutorial|fsm|fsa|fcss|fyp|travel|admin|room/i.test(room)) continue;
-    for(let i=0;i<block.slotCols.length;i++){
-      const timeCol=block.slotCols[i];
-      const nextCol=block.slotCols[i+1]??(block.endCol??row.length);
-      const scanEnd=Math.min(nextCol,block.endCol??row.length,row.length);
-      for(let col=timeCol;col<scanEnd;col++){
-        const cell=oneLine(row[col]||"");
-        if(!cell) continue;
-        const parsed=parseTimetableCell(cell);
-        if(!parsed) continue;
-        for(const dept of parsed.depts){
-          if(addCourseToTT(target,{dept,batch:parsed.batch,section:parsed.section,day,course:parsed.course,room,time:block.slotMap[timeCol]})) added++;
-        }
-        break;
-      }
-    }
-  }
-  return added;
-}
-
-function parseGridToTT(grid,day,target){
-  const hr=findHeaderRow(grid);
-  if(hr<0) return 0;
-  const lr=findLabHeaderRow(grid,hr+1);
-  const classroomEnd=lr>0?lr:grid.length;
-  let added=0;
-
-  added+=parseRoomBlockRows(grid,hr+1,classroomEnd,CLASSROOM_LEFT_BLOCK,day,target);
-  added+=parseRoomBlockRows(grid,hr+1,classroomEnd,CLASSROOM_RIGHT_BLOCK,day,target);
-
-  // Lab section
-  if(lr>0) added+=parseRoomBlockRows(grid,lr+1,grid.length,LAB_BLOCK,day,target);
-
-  return added;
-}
-
-/* ── Timetable sync: API first, Google Sheets fallback ── */
+/* ── Timetable sync: API only ── */
 
 async function refreshTimetableFromGoogleSheet(){
   setSheetStatus('SHEET: SYNCING...');
@@ -1721,23 +1564,38 @@ async function refreshTimetableFromGoogleSheet(){
     if(!apiData.ok) throw new Error(apiData.error||'Timetable API returned an error');
     applyTimetablePayload(apiData,'SHEET: LIVE API');
   }catch(apiErr){
-    console.warn('API timetable sync failed, falling back to direct Google Sheets:',apiErr);
+    console.warn('Primary timetable source failed:',apiErr);
+    // Fallback to fastschedule.github.io reference JSON (day-first format)
     try{
-      const tabs=GOOGLE_SHEET_TABS;
-      const grids=await Promise.all(tabs.map(tab=>loadSheetGrid(tab).catch(()=>null)));
-      const next={};
-      let total=0;
-      grids.forEach((grid,i)=>{
-        if(!grid||!grid.length) return;
-        const day=DAYS[i];
-        total+=parseGridToTT(grid,day,next);
+      const fbRes=await fetch(`https://fastschedule.github.io/db/timetable.json?v=${Date.now()}`,{cache:'no-store'});
+      if(!fbRes.ok) throw new Error(`Fallback HTTP ${fbRes.status}`);
+      const fbData=await fbRes.json();
+      // Reference JSON is day-first: {Monday:{BS CS:{2025:{A:[...]}}}}
+      // Convert to dept-first for applyTimetablePayload
+      const tt={};
+      const dayKeys=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+      dayKeys.forEach(day=>{
+        const dayData=fbData[day];
+        if(!dayData) return;
+        Object.entries(dayData).forEach(([dept,batches])=>{
+          tt[dept]=tt[dept]||{};
+          Object.entries(batches).forEach(([batch,sections])=>{
+            tt[dept][batch]=tt[dept][batch]||{};
+            Object.entries(sections).forEach(([sec,arr])=>{
+              tt[dept][batch][sec]=tt[dept][batch][sec]||{};
+              tt[dept][batch][sec][day]=(arr||[]).map(e=>({
+                name:e.name||e.c||'',location:e.location||e.l||'',time:e.time||e.t||''
+              }));
+            });
+          });
+        });
       });
-      if(!total) throw new Error('Parsed 0 classes from Google Sheet. Check sheet sharing permissions.');
-      const refTT=legacyTTToReferenceTT(next);
-      applyTimetablePayload({tt:refTT,count:countTTEntries(refTT)},'SHEET: LIVE GOOGLE');
-    }catch(fallbackErr){
-      console.warn('Live sheet sync failed:',fallbackErr);
-      const message=(fallbackErr&&fallbackErr.message)?fallbackErr.message:String(fallbackErr);
+      let n=0;
+      Object.values(tt).forEach(b=>Object.values(b).forEach(s=>Object.values(s).forEach(d=>Object.values(d).forEach(a=>{n+=a.length;}))));
+      applyTimetablePayload({ok:true,tt,count:n},'FALLBACK: fastschedule.github.io');
+    }catch(fbErr){
+      console.warn('Fallback timetable source also failed:',fbErr);
+      const message=(apiErr&&apiErr.message)?apiErr.message:String(apiErr);
       setSheetStatus((_sheetHadSuccessfulLoad?'SHEET: LAST LIVE DATA · ':'SHEET ERROR · ')+message,false);
       if(!_sheetHadSuccessfulLoad&&Object.keys(TT).length>0){
         refreshTTFilters();
@@ -1964,11 +1822,16 @@ function onDayChange(){
 
 /* ── Tab switch ── */
 function sw(i){
-  ['nc0','nc1','nc2','nc3','nc4','nc5'].forEach((id,j)=>document.getElementById(id).className='nav-card'+(j===i?' active':''));
+  ['nc0','nc1','nc2','nc3','nc4','nc5'].forEach((id,j)=>{
+    const el=document.getElementById(id);
+    el.className='nav-card'+(j===i?' active':'');
+    el.setAttribute('aria-selected',j===i);
+    el.tabIndex=j===i?0:-1;
+  });
   ['p0','p1','p2','p3','p4','p5'].forEach((id,j)=>document.getElementById(id).className='panel'+(j===i?' on':''));
   if(i===2) renderEvents();
   if(i===4) renderTodos();
-  if(i===5) renderFacultyVault();
+  if(i===5){ renderFacultyVault(); }
 }
 
 /* ── Timetable panel ── */
@@ -1981,7 +1844,7 @@ function loadTT(){
   const out=document.getElementById('tt-out');
   if(out){
     if(!dep||!bat||!sec||!day){
-      out.innerHTML='<div class="tt-empty-card"><div class="empty">Please select all fields to get the timetable.</div></div>';
+      out.innerHTML='<div class="tt-empty-card"><div class="nav-icon" style="font-size:36px;margin-bottom:8px;color:#3d7a55">&#9633;</div><div class="empty">SELECT SCHOOL, DEPT, BATCH, DAY &amp; SECTION TO LOAD THE TIMETABLE.</div></div>';
       return;
     }
     saveTTPrefs();
@@ -1998,7 +1861,7 @@ function loadTT(){
     const sortedValidEntries=validEntries.sort((a,b)=>timeToNumber(a.time||a.t||'')-timeToNumber(b.time||b.t||''));
     const finalEntries=[...sortedValidEntries,...invalidEntries];
     if(!finalEntries.length){
-      out.innerHTML='<div class="tt-empty-card"><div class="empty">No classes today</div></div>';
+      out.innerHTML='<div class="tt-empty-card"><div class="nav-icon" style="font-size:36px;margin-bottom:8px;color:#3d7a55">&#9670;</div><div class="empty">NO CLASSES SCHEDULED FOR THIS DAY.</div></div>';
       return;
     }
     out.innerHTML=`<table class="tt-result-table">
@@ -2017,9 +1880,9 @@ function loadTT(){
 let _lastSlot=null;
 function tickBanner(){
   const n=new Date();
-  const t=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const t=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
   const d=DAYNAMES[n.getDay()];
-  const dateStr=n.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const dateStr=n.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
   const slot=getCurrentSlot();
 
   const hc=document.getElementById('clk');if(hc)hc.textContent=t;
@@ -2113,7 +1976,7 @@ function renderEvents(){
   const upcoming=EVENTS.filter(e=>e.date>=now&&e.date<=cutoff).sort((a,b)=>a.date-b.date);
   const grid=document.getElementById('events-grid');
   if(!upcoming.length){
-    grid.innerHTML='<div class="no-events"><span style="font-family:VT323,monospace;font-size:48px;color:#b0d4b8;display:block;margin-bottom:8px">&#9670;</span>NO EVENTS IN THE NEXT 30 DAYS</div>';
+    grid.innerHTML='<div class="no-events"><span style="font-family:VT323,monospace;font-size:48px;color:#5a9a6a;display:block;margin-bottom:8px">&#9670;</span>NO EVENTS IN THE NEXT 30 DAYS</div>';
     return;
   }
   grid.innerHTML=upcoming.map((ev,i)=>`
@@ -2319,7 +2182,7 @@ function renderExamSchedule(){
   const sec=document.getElementById('ex-sec').value;
   const type=_currentExamType;
   const out=document.getElementById('exam-out');
-  if(!type){out.innerHTML='<div class="exam-no-data"><span style="font-family:VT323,monospace;font-size:42px;color:#b0d4b8;display:block;margin-bottom:8px">&#9956;</span>SELECT AN EXAM TYPE ABOVE</div>';return;}
+  if(!type){out.innerHTML='<div class="exam-no-data"><span style="font-family:VT323,monospace;font-size:42px;color:#5a9a6a;display:block;margin-bottom:8px">&#9956;</span>SELECT AN EXAM TYPE ABOVE</div>';return;}
 
   const data=(EXAM_SCHEDULE[dept]&&EXAM_SCHEDULE[dept][batch]&&EXAM_SCHEDULE[dept][batch][sec]&&EXAM_SCHEDULE[dept][batch][sec][type])||[];
   const typeNames={S1:'SESSIONAL 1',S2:'SESSIONAL 2',FIN:'FINAL EXAM'};
@@ -2327,7 +2190,7 @@ function renderExamSchedule(){
   const tc=typeCls[type];
 
   if(!data.length){
-    out.innerHTML=`<div class="exam-no-data"><span style="font-family:VT323,monospace;font-size:42px;color:#b0d4b8;display:block;margin-bottom:8px">&#9956;</span>NO EXAM DATA FOR THIS SELECTION</div>`;
+    out.innerHTML=`<div class="exam-no-data"><span style="font-family:VT323,monospace;font-size:42px;color:#5a9a6a;display:block;margin-bottom:8px">&#9956;</span>NO EXAM DATA FOR THIS SELECTION</div>`;
     return;
   }
 
@@ -2464,16 +2327,21 @@ function renderTodos(){
 }
 
 function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
 function showCopied(btn){
   if(!btn) return;
-  const original=btn.innerHTML;
-  const originalTitle=btn.title;
-  btn.title='Copied';
   btn.classList.add('copied');
-  setTimeout(()=>{btn.innerHTML=original;btn.title=originalTitle;btn.classList.remove('copied');},1200);
+  setTimeout(()=>btn.classList.remove('copied'),1200);
 }
-
+function fallbackCopyEmail(email,btn){
+  const ta=document.createElement('textarea');
+  ta.value=email;
+  ta.style.position='fixed';
+  ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand('copy');showCopied(btn);}catch(e){console.warn('Copy failed',e);}
+  document.body.removeChild(ta);
+}
 function copyEmail(text,btn){
   const email=String(text||'').trim();
   if(!email||email==='-') return;
@@ -2489,17 +2357,7 @@ function copyEmailById(id,btn){
   copyEmail(el?el.textContent:'',btn);
 }
 
-function fallbackCopyEmail(email,btn){
-  const ta=document.createElement('textarea');
-  ta.value=email;
-  ta.setAttribute('readonly','');
-  ta.style.position='fixed';
-  ta.style.left='-9999px';
-  document.body.appendChild(ta);
-  ta.select();
-  try{document.execCommand('copy');showCopied(btn);}catch(e){console.warn('Copy failed',e);}
-  document.body.removeChild(ta);
-}
+
 
 // Init todos
 todoLoad();
@@ -3061,7 +2919,7 @@ async function refreshFacultySheetData(force = false) {
   }
 }
 
-function onSchoolChange() {
+function onFvSchoolChange() {
   const school = document.getElementById('fv-school').value;
   const deptSelect = document.getElementById('fv-dept');
   deptSelect.innerHTML = '';
@@ -3096,7 +2954,7 @@ function onSchoolChange() {
   renderFacultyVault();
 }
 
-function onDeptChange() {
+function onFvDeptChange() {
   const school = document.getElementById('fv-school').value;
   const dept = document.getElementById('fv-dept').value;
   if (!school || !dept) {
@@ -3186,7 +3044,7 @@ function renderFacultyVault() {
   }).join('');
 }
 
-// Initialise
+// Initialise faculty vault
 document.getElementById('fv-dept').disabled = true;
 renderFacultyVault();
 refreshFacultySheetData();
